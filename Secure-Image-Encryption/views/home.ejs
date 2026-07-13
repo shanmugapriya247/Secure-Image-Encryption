@@ -1,0 +1,100 @@
+<% pageTitle = "Secure Image Encryption | Home" %>
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<!-- Hero Section -->
+<section class="hero-section text-center">
+  <div class="container">
+    <i class="bi bi-shield-lock-fill hero-icon"></i>
+    <h1 class="display-5 mt-3">Secure Image Encryption &amp; Decryption</h1>
+    <p class="lead col-lg-8 mx-auto mt-3" style="color: rgba(255,255,255,0.85)">
+      A full-stack web application that protects your images using the
+      industry-standard <strong>AES-256</strong> encryption algorithm.
+      Upload, encrypt, share safely, and decrypt only with the correct secret key.
+    </p>
+    <div class="mt-4">
+      <a href="/register" class="btn btn-light btn-lg fw-semibold me-2">
+        <i class="bi bi-person-plus me-1"></i> Register
+      </a>
+      <a href="/login" class="btn btn-outline-light btn-lg fw-semibold">
+        <i class="bi bi-box-arrow-in-right me-1"></i> Login
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- About AES Section -->
+<section class="page-section">
+  <div class="container">
+    <div class="glass-card-light p-4 p-md-5">
+      <h2 class="mb-3"><i class="bi bi-cpu me-2 text-primary"></i>About AES-256</h2>
+      <p>
+        The <strong>Advanced Encryption Standard (AES)</strong> is a symmetric
+        encryption algorithm trusted by governments and industries worldwide.
+        <strong>AES-256</strong> uses a 256-bit key, making it extremely resistant
+        to brute-force attacks. In this project, every uploaded image is
+        encrypted using AES-256 in CBC mode with a unique random Initialization
+        Vector (IV), so the same image encrypted twice never produces identical
+        output.
+      </p>
+      <p class="mb-0">
+        The same secret key you use to encrypt an image is required to decrypt
+        it back to its original form — lose the key, and the image cannot be
+        recovered, exactly as with real-world encryption systems.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="page-section pt-0">
+  <div class="container">
+    <h2 class="text-center text-white mb-5">Features</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="glass-card-light p-4 h-100 text-center">
+          <i class="bi bi-file-earmark-lock2 feature-icon"></i>
+          <h5 class="mt-3">Image Encryption</h5>
+          <p class="mb-0 small">Encrypt JPG/PNG images with AES-256 and a secret key of your choice.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass-card-light p-4 h-100 text-center">
+          <i class="bi bi-unlock feature-icon"></i>
+          <h5 class="mt-3">Secure Decryption</h5>
+          <p class="mb-0 small">Restore the original image instantly using the correct secret key.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass-card-light p-4 h-100 text-center">
+          <i class="bi bi-clock-history feature-icon"></i>
+          <h5 class="mt-3">Activity History</h5>
+          <p class="mb-0 small">Track every encryption and decryption you've performed, with timestamps.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass-card-light p-4 h-100 text-center">
+          <i class="bi bi-person-check feature-icon"></i>
+          <h5 class="mt-3">Secure Accounts</h5>
+          <p class="mb-0 small">Passwords hashed with bcrypt and protected session-based authentication.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass-card-light p-4 h-100 text-center">
+          <i class="bi bi-cloud-check feature-icon"></i>
+          <h5 class="mt-3">Cloud Database</h5>
+          <p class="mb-0 small">All user data and history stored securely on MongoDB Atlas.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="glass-card-light p-4 h-100 text-center">
+          <i class="bi bi-phone feature-icon"></i>
+          <h5 class="mt-3">Responsive UI</h5>
+          <p class="mb-0 small">Modern Bootstrap 5 interface that works on desktop, tablet, and mobile.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

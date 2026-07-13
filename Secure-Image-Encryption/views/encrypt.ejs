@@ -1,0 +1,63 @@
+<% pageTitle = "Encrypt Image | Secure Image Encryption" %>
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<section class="page-section">
+  <div class="container" style="max-width: 640px;">
+    <div class="glass-card-light p-4 p-md-5">
+      <div class="text-center mb-4">
+        <i class="bi bi-file-earmark-lock2" style="font-size: 2.5rem; color: var(--primary-blue);"></i>
+        <h3 class="mt-2">Encrypt Image</h3>
+        <p class="text-secondary small">Upload a JPG/PNG image and choose a secret key</p>
+      </div>
+
+      <% if (error) { %>
+      <div class="alert alert-danger py-2 small"><%= error %></div>
+      <% } %>
+      <% if (success) { %>
+      <div class="alert alert-success py-2 small"><i class="bi bi-check-circle me-1"></i><%= success %></div>
+      <% } %>
+
+      <% if (downloadFile) { %>
+      <div class="text-center mb-4">
+        <a href="/download/encrypted/<%= downloadFile %>" class="btn btn-primary-custom">
+          <i class="bi bi-download me-1"></i> Download Encrypted File
+        </a>
+      </div>
+      <hr />
+      <% } %>
+
+      <form action="/encrypt" method="POST" enctype="multipart/form-data" id="encryptForm">
+        <div class="upload-box mb-3">
+          <i class="bi bi-cloud-arrow-up" style="font-size: 2rem; color: var(--primary-blue);"></i>
+          <p class="mb-2 mt-2 small text-secondary">JPG, JPEG or PNG — max 10MB</p>
+          <input type="file" name="image" class="form-control" accept=".jpg,.jpeg,.png" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Secret Key</label>
+          <input
+            type="password"
+            name="secretKey"
+            class="form-control"
+            placeholder="Enter a secret key you'll remember"
+            required
+          />
+          <div class="form-text">You'll need this exact key to decrypt the image later.</div>
+        </div>
+        <button type="submit" class="btn btn-primary-custom w-100">
+          <i class="bi bi-lock-fill me-1"></i> Encrypt Image
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Progress Loader -->
+<div class="loader-overlay" id="loaderOverlay">
+  <div class="spinner-border text-light mb-3" role="status"></div>
+  <p>Encrypting your image...</p>
+</div>
+
+<script src="/js/encrypt.js"></script>
+
+<%- include('partials/footer') %>

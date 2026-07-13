@@ -1,0 +1,191 @@
+/* public/css/style.css */
+/* Theme: Blue / White / Dark Gray with a Glassmorphism look */
+
+:root {
+  --primary-blue: #1a56db;
+  --deep-blue: #0f2c59;
+  --dark-gray: #1f2937;
+  --light-gray: #f3f4f6;
+  --white: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(135deg, var(--deep-blue) 0%, var(--primary-blue) 55%, #3b82f6 100%);
+  background-attachment: fixed;
+  color: var(--dark-gray);
+}
+
+/* ---------------- Navbar ---------------- */
+.app-navbar {
+  background: rgba(15, 44, 89, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.app-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+.app-navbar .nav-link:hover {
+  color: #ffffff;
+}
+
+/* ---------------- Glass Card ---------------- */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+
+.glass-card-light {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  color: var(--dark-gray);
+}
+
+/* ---------------- Hero (Home page) ---------------- */
+.hero-section {
+  padding: 100px 0 70px;
+  color: #fff;
+}
+.hero-section h1 {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.hero-icon {
+  font-size: 5.5rem;
+  color: #93c5fd;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.feature-icon {
+  font-size: 2rem;
+  color: var(--primary-blue);
+}
+
+/* ---------------- Dashboard cards ---------------- */
+.dashboard-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
+}
+.dashboard-card i {
+  font-size: 2.75rem;
+  margin-bottom: 0.75rem;
+  color: #dbeafe;
+}
+.dashboard-card h5 {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------------- Auth forms ---------------- */
+.auth-wrapper {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 15px;
+}
+.auth-card {
+  max-width: 440px;
+  width: 100%;
+  padding: 2.5rem;
+}
+
+/* ---------------- Form elements ---------------- */
+.form-control:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 0.2rem rgba(26, 86, 219, 0.25);
+}
+
+.btn-primary-custom {
+  background: var(--primary-blue);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+.btn-primary-custom:hover {
+  background: #164bb8;
+  color: #fff;
+}
+
+/* ---------------- Upload dropzone ---------------- */
+.upload-box {
+  border: 2px dashed rgba(26, 86, 219, 0.5);
+  border-radius: 14px;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  background: rgba(26, 86, 219, 0.04);
+}
+
+/* ---------------- Loader ---------------- */
+.loader-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 44, 89, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #fff;
+}
+.loader-overlay.active {
+  display: flex;
+}
+
+/* ---------------- Footer ---------------- */
+.app-footer {
+  background: rgba(15, 44, 89, 0.75);
+  color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+/* ---------------- History table ---------------- */
+.history-card {
+  padding: 1.5rem;
+}
+.table-glass {
+  color: var(--dark-gray);
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.badge-encrypt {
+  background: #1a56db;
+}
+.badge-decrypt {
+  background: #059669;
+}
+
+/* ---------------- Section container spacing ---------------- */
+.page-section {
+  padding: 60px 0;
+  min-height: calc(100vh - 300px);
+}

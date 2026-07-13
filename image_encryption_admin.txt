@@ -1,0 +1,4 @@
+image_encryption_admin
+i2zgdCfITSmRvjpm
+
+mongodb+srv://image_encryption_admin:<db_password>@cluster0.bvrh5h2.mongodb.net/?appName=Cluster0

@@ -1,0 +1,45 @@
+<% pageTitle = "Dashboard | Secure Image Encryption" %>
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<section class="page-section">
+  <div class="container">
+    <h2 class="text-white mb-1">Welcome, <%= userName %> 👋</h2>
+    <p class="mb-5" style="color: rgba(255,255,255,0.8)">
+      Choose an option below to get started.
+    </p>
+
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <a href="/encrypt" class="glass-card dashboard-card">
+          <i class="bi bi-file-earmark-lock2"></i>
+          <h5>Encrypt Image</h5>
+          <p class="small mb-0" style="color: rgba(255,255,255,0.75)">Protect an image with AES-256</p>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="/decrypt" class="glass-card dashboard-card">
+          <i class="bi bi-unlock"></i>
+          <h5>Decrypt Image</h5>
+          <p class="small mb-0" style="color: rgba(255,255,255,0.75)">Restore an encrypted image</p>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="/history" class="glass-card dashboard-card">
+          <i class="bi bi-clock-history"></i>
+          <h5>History</h5>
+          <p class="small mb-0" style="color: rgba(255,255,255,0.75)">View past activity</p>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="/profile" class="glass-card dashboard-card">
+          <i class="bi bi-person-circle"></i>
+          <h5>Profile</h5>
+          <p class="small mb-0" style="color: rgba(255,255,255,0.75)">View your account details</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

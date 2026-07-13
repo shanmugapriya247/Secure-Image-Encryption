@@ -1,0 +1,68 @@
+<% pageTitle = "History | Secure Image Encryption" %>
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<section class="page-section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+      <h2 class="text-white mb-0"><i class="bi bi-clock-history me-2"></i>Encryption / Decryption History</h2>
+      <% if (records.length > 0) { %>
+      <form action="/history/clear" method="POST" onsubmit="return confirm('Clear ALL history? This cannot be undone.');">
+        <button type="submit" class="btn btn-outline-light btn-sm">
+          <i class="bi bi-trash3 me-1"></i> Clear All History
+        </button>
+      </form>
+      <% } %>
+    </div>
+
+    <div class="glass-card-light history-card">
+      <% if (records.length === 0) { %>
+      <p class="text-center text-secondary my-4">No history yet. Encrypt or decrypt an image to see it here.</p>
+      <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-glass align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Image Name</th>
+              <th>Action</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th class="text-end">Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% records.forEach(function(record) { %>
+            <tr>
+              <td><%= record.originalFileName %></td>
+              <td>
+                <% if (record.action === 'encrypt') { %>
+                <span class="badge badge-encrypt">Encryption</span>
+                <% } else { %>
+                <span class="badge badge-decrypt">Decryption</span>
+                <% } %>
+              </td>
+              <td><%= new Date(record.createdAt).toLocaleDateString() %></td>
+              <td><%= new Date(record.createdAt).toLocaleTimeString() %></td>
+              <td class="text-end">
+                <form
+                  action="/history/delete/<%= record._id %>"
+                  method="POST"
+                  onsubmit="return confirm('Delete this record?');"
+                  class="d-inline"
+                >
+                  <button type="submit" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

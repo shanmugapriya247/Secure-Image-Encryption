@@ -1,0 +1,64 @@
+<% pageTitle = "Decrypt Image | Secure Image Encryption" %>
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<section class="page-section">
+  <div class="container" style="max-width: 640px;">
+    <div class="glass-card-light p-4 p-md-5">
+      <div class="text-center mb-4">
+        <i class="bi bi-unlock" style="font-size: 2.5rem; color: var(--primary-blue);"></i>
+        <h3 class="mt-2">Decrypt Image</h3>
+        <p class="text-secondary small">Upload an encrypted (.enc) file and enter the secret key</p>
+      </div>
+
+      <% if (error) { %>
+      <div class="alert alert-danger py-2 small">
+        <i class="bi bi-x-circle me-1"></i><%= error %>
+      </div>
+      <% } %>
+      <% if (success) { %>
+      <div class="alert alert-success py-2 small"><i class="bi bi-check-circle me-1"></i><%= success %></div>
+      <% } %>
+
+      <% if (downloadFile) { %>
+      <div class="text-center mb-4">
+        <a href="/download/decrypted/<%= downloadFile %>" class="btn btn-primary-custom">
+          <i class="bi bi-download me-1"></i> Download Original Image
+        </a>
+      </div>
+      <hr />
+      <% } %>
+
+      <form action="/decrypt" method="POST" enctype="multipart/form-data" id="decryptForm">
+        <div class="upload-box mb-3">
+          <i class="bi bi-cloud-arrow-up" style="font-size: 2rem; color: var(--primary-blue);"></i>
+          <p class="mb-2 mt-2 small text-secondary">Only .enc files produced by this app</p>
+          <input type="file" name="encryptedImage" class="form-control" accept=".enc" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Secret Key</label>
+          <input
+            type="password"
+            name="secretKey"
+            class="form-control"
+            placeholder="Enter the same secret key used to encrypt"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary-custom w-100">
+          <i class="bi bi-unlock-fill me-1"></i> Decrypt Image
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Progress Loader -->
+<div class="loader-overlay" id="loaderOverlay">
+  <div class="spinner-border text-light mb-3" role="status"></div>
+  <p>Decrypting your image...</p>
+</div>
+
+<script src="/js/decrypt.js"></script>
+
+<%- include('partials/footer') %>

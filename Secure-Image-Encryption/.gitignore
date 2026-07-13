@@ -1,0 +1,12 @@
+node_modules/
+.env
+uploads/*
+!uploads/.gitkeep
+encrypted/*
+!encrypted/.gitkeep
+decrypted/*
+!decrypted/.gitkeep
+downloads/*
+!downloads/.gitkeep
+.DS_Store
+npm-debug.log
